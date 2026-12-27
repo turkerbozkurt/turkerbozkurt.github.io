@@ -23,5 +23,11 @@ Oyunların destek ve gizlilik sayfaları / Support and privacy pages for the gam
 - https://turkerbozkurt.github.io/verdantle/privacy.html
 - https://turkerbozkurt.github.io/verdantle/terms.html
 
+## MAROVANT
+
+- https://turkerbozkurt.github.io/marovant/
+- https://turkerbozkurt.github.io/marovant/privacy.html
+- https://turkerbozkurt.github.io/marovant/terms.html
+
 Sorular ve sorun bildirimleri için bu reponun "Issues" bölümünü kullanabilirsiniz; başlığa oyunun adını yazın.
 For questions and bug reports, please use this repository's "Issues" section and put the game's name in the title.
