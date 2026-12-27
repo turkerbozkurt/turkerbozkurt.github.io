@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Türker Bozkurt Yağız | Oyunlar, Games</title>
-<meta name="description" content="Türker Bozkurt Yağız'ın iPhone ve iPad oyunları: Dört Taş, Matematik Canavarı, Sayı Bul, Verdantle: Yaşam Ağacı.">
+<meta name="description" content="Türker Bozkurt Yağız'ın iPhone ve iPad oyunları: Dört Taş, Matematik Canavarı, Sayı Bul, Verdantle: Yaşam Ağacı, MAROVANT.">
 <link rel="icon" href="dorttas/img/icon.png">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -23,9 +23,9 @@ header{max-width:1080px;margin:0 auto;padding:28px 24px 40px}
 .lang input:checked+label{background:#17171c;color:#fff}
 .lang input:focus-visible+label{outline:3px solid #17171c;outline-offset:3px}
 h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:12px 0 28px;max-width:14ch}
-.shelf{display:flex;flex-wrap:wrap;gap:clamp(12px,2.4vw,24px);list-style:none;padding:0}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,132px);gap:clamp(10px,2.4vw,24px);list-style:none;padding:0}
 .shelf a{display:block;border-radius:23%}
-.shelf img{display:block;width:clamp(76px,15vw,132px);height:auto;border-radius:23%}
+.shelf img{display:block;width:100%;height:auto;border-radius:23%}
 .game{background:var(--bg);color:var(--ink);scroll-margin-top:0;overflow:hidden}
 .in{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
 .game:nth-of-type(even) .phone{order:-1}
@@ -43,12 +43,17 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;font-weight:800;letter-sp
 .phone{height:600px;position:relative}
 .phone img{position:absolute;top:56px;left:50%;width:calc(var(--k,322px)/(1 - (var(--l) + var(--r))/100));height:auto;
  transform:translate(-50%,calc(var(--t)*-1%));clip-path:inset(calc(var(--t)*1%) calc(var(--r)*1%) calc(var(--b)*1%) calc(var(--l)*1%) round var(--rad))}
+/* Yatay oyun: ekran görüntüsü kesilmeden, geniş sütunda durur */
+.game.wide .in{grid-template-columns:1fr 1.7fr}
+.screen img{display:block;width:100%;height:auto;border-radius:clamp(16px,3vw,32px)}
 footer{max-width:1080px;margin:0 auto;padding:44px 24px 56px}
 footer p{max-width:60ch}
 footer p+p{margin-top:10px}
 @media (max-width:760px){
  .in,.game:nth-of-type(even) .in{grid-template-columns:1fr;gap:0}
  .game:nth-of-type(even) .phone{order:0}
+ .game.wide .in{grid-template-columns:1fr}
+ .screen{padding:28px 0 52px}
  .text{padding:52px 0 0}
  .phone{height:500px;--k:272px}
  .phone img{top:36px}
@@ -60,10 +65,10 @@ footer p+p{margin-top:10px}
 <header>
 <div class="top"><fieldset class="lang" aria-label="Dil, Language"><input type="radio" name="l" id="l-tr" checked><label for="l-tr">TR</label><input type="radio" name="l" id="l-en"><label for="l-en">EN</label></fieldset></div>
 <h1><span lang="tr">iPhone ve iPad için oyunlar</span><span lang="en">Games for iPhone and iPad</span></h1>
-<ul class="shelf"><li><a href="#dorttas-oyun"><img src="dorttas/img/icon.png" width="256" height="256" alt="Dört Taş"></a></li><li><a href="#matematik-canavari-oyun"><img src="matematik-canavari/img/icon.png" width="256" height="256" alt="Matematik Canavarı"></a></li><li><a href="#sayibul-oyun"><img src="sayibul/img/icon.png" width="256" height="256" alt="Sayı Bul"></a></li><li><a href="#verdantle-oyun"><img src="verdantle/img/icon.png" width="256" height="256" alt="Verdantle: Yaşam Ağacı"></a></li></ul>
+<ul class="shelf"><li><a href="#dorttas-oyun"><img src="dorttas/img/icon.png" width="256" height="256" alt="Dört Taş"></a></li><li><a href="#matematik-canavari-oyun"><img src="matematik-canavari/img/icon.png" width="256" height="256" alt="Matematik Canavarı"></a></li><li><a href="#sayibul-oyun"><img src="sayibul/img/icon.png" width="256" height="256" alt="Sayı Bul"></a></li><li><a href="#verdantle-oyun"><img src="verdantle/img/icon.png" width="256" height="256" alt="Verdantle: Yaşam Ağacı"></a></li><li><a href="#marovant-oyun"><img src="marovant/img/icon.png" width="256" height="256" alt="MAROVANT"></a></li></ul>
 </header>
 <main>
-<!-- Yeni oyun: üstteki rafa simge, buraya bir "game" bölümü eklenir. --t/--r/--b/--l mağaza karesinde telefonun dışında kalan yüzdeler, --rad köşe. Yayına çıkınca "soon" satırı "get" bağlantısı olur. -->
+<!-- Yeni oyun: üstteki rafa simge, buraya bir "game" bölümü eklenir. --t/--r/--b/--l mağaza karesinde telefonun dışında kalan yüzdeler, --rad köşe; yatay görselli oyun "wide" sınıfını ve "screen" kutusunu kullanır. Yayına çıkınca "soon" satırı "get" bağlantısı olur. -->
 <section class="game" id="dorttas-oyun" style="--bg:#4A2F1D;--ink:#F6EBD8;--btn:#D9B25A;--on:#2A1A0E;--t:24.05;--r:10.35;--b:0;--l:10.35;--rad:10.39%/4.78%"><div class="in">
 <div class="text"><img class="icon" src="dorttas/img/icon.png" width="256" height="256" alt=""><h2><span lang="tr">Dört Taş</span><span lang="en">Four Stones</span></h2><p class="line"><span lang="tr">Taşını bırak, dördünü yan yana getir; çevrimiçi rakiplerle ve turnuvalarda oyna.</span><span lang="en">Drop your stones, line up four, and play rivals online or in tournaments.</span></p><a class="get" href="https://apps.apple.com/app/id6846575601"><span lang="tr">App Store’dan indir</span><span lang="en">Get it on the App Store</span></a><span lang="tr" class="links"><a href="dorttas/#tr">Oyunun sayfası</a><a href="dorttas/#tr-support">Destek</a><a href="dorttas/privacy.html">Gizlilik</a></span><span lang="en" class="links"><a href="dorttas/#en">Game page</a><a href="dorttas/#en-support">Support</a><a href="dorttas/privacy.html">Privacy</a></span></div>
 <div class="phone"><img lang="tr" src="dorttas/img/tr-01.jpg" width="414" height="900" loading="lazy" alt="Dört Taş oyun ekranı"><img lang="en" src="dorttas/img/en-01.jpg" width="414" height="900" loading="lazy" alt="Four Stones gameplay"></div>
@@ -79,6 +84,10 @@ footer p+p{margin-top:10px}
 <section class="game" id="verdantle-oyun" style="--bg:#A9DDB0;--ink:#17351F;--btn:#1E6B3B;--on:#FFFFFF;--t:22.9;--r:12.0;--b:3.4;--l:12.0;--rad:9.66%/4.44%"><div class="in">
 <div class="text"><img class="icon" src="verdantle/img/icon.png" width="256" height="256" alt=""><h2><span lang="tr">Verdantle: Yaşam Ağacı</span><span lang="en">Verdantle</span></h2><p class="line"><span lang="tr">Küçük bir tohuma dokun, sen yokken bile büyüyen ağacını izle.</span><span lang="en">Tap a tiny seed and watch your tree grow, even while you are away.</span></p><p class="soon"><span lang="tr">App Store’da yakında</span><span lang="en">Coming soon to the App Store</span></p><span lang="tr" class="links"><a href="verdantle/#tr">Oyunun sayfası</a><a href="verdantle/#tr-support">Destek</a><a href="verdantle/privacy.html">Gizlilik</a></span><span lang="en" class="links"><a href="verdantle/#en">Game page</a><a href="verdantle/#en-support">Support</a><a href="verdantle/privacy.html">Privacy</a></span></div>
 <div class="phone"><img lang="tr" src="verdantle/img/tr-01.jpg" width="414" height="900" loading="lazy" alt="Verdantle: Yaşam Ağacı oyun ekranı"><img lang="en" src="verdantle/img/en-01.jpg" width="414" height="900" loading="lazy" alt="Verdantle gameplay"></div>
+</div></section>
+<section class="game wide" id="marovant-oyun" style="--bg:#24170F;--ink:#EBD9B4;--btn:#E0A340;--on:#1C0F06"><div class="in">
+<div class="text"><img class="icon" src="marovant/img/icon.png" width="256" height="256" alt=""><h2><span lang="tr">MAROVANT</span><span lang="en">MAROVANT</span></h2><p class="line"><span lang="tr">Gemini donat, deniz canavarlarını avla, klanınla ada kuşat.</span><span lang="en">Equip your ship, hunt sea monsters, and lay siege to islands with your clan.</span></p><p class="soon"><span lang="tr">App Store ve Google Play’de yakında</span><span lang="en">Coming soon to the App Store and Google Play</span></p><span lang="tr" class="links"><a href="marovant/#tr">Oyunun sayfası</a><a href="marovant/#tr-support">Destek</a><a href="marovant/privacy.html">Gizlilik</a></span><span lang="en" class="links"><a href="marovant/#en">Game page</a><a href="marovant/#en-support">Support</a><a href="marovant/privacy.html">Privacy</a></span></div>
+<div class="screen"><img lang="tr" src="marovant/img/tr-01.jpg" width="1280" height="589" loading="lazy" alt="MAROVANT oyun ekranı"><img lang="en" src="marovant/img/en-01.jpg" width="1280" height="589" loading="lazy" alt="MAROVANT gameplay"></div>
 </div></section>
 </main>
 <footer>
